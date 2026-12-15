@@ -1,0 +1,209 @@
+/* equipe.css — carregue DEPOIS de style.css e services.css */
+
+body.eq-page {
+  background: #06131a;
+}
+
+/* ===== fileira de barbeiros ===== */
+.eq-team {
+  background: rgb(218, 165, 32);
+  padding: 0 6% 72px;
+}
+
+.eq-row {
+  max-width: 1500px;
+  margin: 0 auto;
+  display: flex;
+  gap: 12px;
+  height: min(76vh, 640px);
+  min-height: 460px;
+}
+
+.eq-card {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #0a7fb0;
+  isolation: isolate;
+  cursor: pointer;
+  transition: flex-grow 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.eq-card:hover,
+.eq-card:focus-visible {
+  flex-grow: 2.3;
+}
+
+.eq-card:focus-visible {
+  outline: 3px solid #06131a;
+  outline-offset: 3px;
+}
+
+/* ajuste fino de cada foto: --z = zoom, --pos = enquadramento horizontal */
+.eq-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--pos, 50% 0);
+  transform: translateY(var(--y, 0)) scale(var(--z, 1));
+  transform-origin: 50% 0;
+  transition: transform 0.7s ease;
+  z-index: -2;
+}
+
+.eq-card:hover img {
+  transform: translateY(var(--y, 0)) scale(calc(var(--z, 1) * 1.04));
+}
+
+.eq-card::after {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0 0;
+  background: linear-gradient(180deg, rgba(4, 18, 26, 0), rgba(4, 18, 26, 0.88));
+  z-index: -1;
+}
+
+.eq-info {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 22px;
+}
+
+.eq-info h2 {
+  font-size: clamp(17px, 1.45vw, 26px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+
+.eq-info h3 {
+  margin-top: 6px;
+  display: inline-block;
+  padding: 4px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1b1400;
+  background: rgb(218, 165, 32);
+  border-radius: 999px;
+  text-align: left;
+}
+
+/* enquadramentos: --z zoom, --y sobe a foto (negativo = sobe), --pos centraliza o rosto */
+.eq-dem { --z: 1;    --y: -1%;    --pos: 43% 0; }
+.eq-jef { --z: 1.11; --y: -3.4%;  --pos: 73% 0; }
+.eq-and { --z: 1.07; --y: 0%;     --pos: 36% 0; }
+.eq-jj  { --z: 1.19; --y: -11.3%; --pos: 41% 0; }
+.eq-vm  { --z: 1.02; --y: -4.5%;  --pos: 52% 0; }
+
+/* ===== chamada final ===== */
+.eq-cta {
+  background: #06131a;
+  padding: 44px 6%;
+}
+
+.eq-cta-in {
+  max-width: 1500px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.eq-cta h2 {
+  font-size: clamp(24px, 3vw, 38px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.eq-cta a {
+  display: inline-block;
+  padding: 16px 30px;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  color: #06131a;
+  background: rgb(6, 188, 247);
+  border-radius: 999px;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.eq-cta a:hover {
+  background: rgb(218, 165, 32);
+  color: #06131a;
+  transform: translateY(-2px);
+}
+
+/* ===== tablet e celular: carrossel deslizante ===== */
+@media (max-width: 900px) {
+  .eq-team {
+    padding: 28px 0 44px;
+  }
+
+  .eq-row {
+    height: auto;
+    min-height: 0;
+    max-width: none;
+    margin: 0;
+    padding: 0 6% 8px;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 6%;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .eq-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .eq-card,
+  .eq-card:hover,
+  .eq-card:focus-visible {
+    flex: 0 0 min(74vw, 330px);
+    aspect-ratio: 9 / 16;
+    scroll-snap-align: start;
+    transition: none;
+  }
+
+  .eq-card:last-child {
+    margin-right: 6%;
+  }
+
+  .eq-card:hover img {
+    transform: translateY(var(--y, 0)) scale(var(--z, 1));
+  }
+
+  .eq-info {
+    left: 18px;
+    right: 18px;
+    bottom: 18px;
+  }
+
+  .eq-info h2 {
+    font-size: 22px;
+  }
+
+  .eq-cta {
+    padding: 36px 6% 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eq-card,
+  .eq-card img {
+    transition: none;
+  }
+}

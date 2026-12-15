@@ -2613,3 +2613,40 @@ button {
     width: 190px;
   }
 }
+
+ /* Júnior José: aproxima um pouco e sobe a foto */
+.jj {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(6, 187, 247, 0)), url('./jj.jpeg');
+    background-repeat: no-repeat;
+    background-size: auto 113%;
+    background-position: center 72%;
+}
+
+/* Vittor Manoel: aproxima levemente e sobe a foto */
+.vittorm {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(6, 187, 247, 0)), url('./victorm.jpeg');
+    background-repeat: no-repeat;
+    background-size: auto 108%;
+    background-position: center 47%;
+}
+
+/* Alinha nomes da equipe: nunca quebram linha e todos têm o mesmo tamanho */
+.equipePa .apresent {
+    width: 100%;
+}
+
+.equipePa .name {
+    white-space: nowrap;
+}
+
+.equipePa .estinome {
+    display: inline-block;
+    font-size: 20px;
+    letter-spacing: 3px;
+    padding: 10px 12px;
+    white-space: nowrap;
+}
+
+.equipePa .especialist {
+    margin-top: 0;
+}

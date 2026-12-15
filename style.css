@@ -3980,3 +3980,391 @@ max-width: 300px;
     min-height: 0;
   }
 }
+
+
+.team,
+.team * {
+  box-sizing: border-box;
+}
+
+.team {
+  width: 100%;
+  background-color: rgb(218, 165, 32);
+  padding: 70px 20px 80px;
+}
+
+.team__inner {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.team__tag {
+  display: inline-block;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #fff;
+  background: #01a2c8;
+  border-radius: 30px;
+}
+
+.team__title {
+  margin-top: 16px;
+  font-size: 44px;
+  line-height: 1.15;
+  font-weight: 700;
+  color: #fff;
+}
+
+.team__title span {
+  font-size: inherit;
+  color: #04364d;
+}
+
+.team__lead {
+  margin-top: 14px;
+  max-width: 560px;
+  font-size: 17px;
+  line-height: 1.5;
+  font-weight: 500;
+  color: #fff;
+}
+
+/* ---- grade de cards ---- */
+.team__grid {
+  width: 100%;
+  margin-top: 44px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.team__card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+  cursor: default;          /* não é clicável */
+  user-select: none;
+}
+
+.team__photo {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background-color: #06bcf7;
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+
+.team__info {
+  padding: 16px 12px 18px;
+  text-align: center;
+  background: #01a2c8;
+}
+
+.team__name {
+  text-align: center;       /* desfaz o "h3 { text-align:right }" global */
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #fff;
+}
+
+.team__role {
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #04364d;
+}
+
+/* ---- botão (único clicável) ---- */
+.team__btn {
+  margin-top: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 320px;
+  height: 56px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+  background: #01a2c8;
+  border-radius: 6px;
+  box-shadow: 6px 6px 0 #04364d;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.team__btn:hover {
+  transform: translate(3px, 3px);
+  box-shadow: 3px 3px 0 #04364d;
+}
+
+/* ---- tablet ---- */
+@media (max-width: 1000px) {
+  .team__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---- celular ---- */
+@media (max-width: 700px) {
+  .team {
+    padding: 50px 16px 60px;
+  }
+
+  .team__title {
+    font-size: 30px;
+  }
+
+  .team__lead {
+    font-size: 15px;
+  }
+
+  .team__grid {
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .team__name {
+    font-size: 16px;
+  }
+
+  .team__role {
+    font-size: 11px;
+  }
+
+  .team__btn {
+    margin-top: 32px;
+    font-size: 16px;
+  }
+}
+.ht,
+.ht * {
+  box-sizing: border-box;
+  font-family: "Montserrat", sans-serif;
+}
+
+.ht {
+  width: 100%;
+  background: rgb(218, 165, 32);
+  padding: 64px 5% 72px;
+}
+
+.ht__head {
+  max-width: 760px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
+.ht__title {
+  font-size: clamp(28px, 4vw, 46px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #fff;
+  text-align: center;
+}
+
+.ht__lead {
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: #000;
+  text-align: center;
+}
+
+/* ===== todos os barbeiros juntos (desktop: 5 lado a lado) ===== */
+.ht__row {
+  max-width: 1500px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+}
+
+.ht__card {
+  position: relative;
+  aspect-ratio: 3 / 4.3;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #0a7fb0;
+  isolation: isolate;
+  cursor: default;               /* não é clicável */
+}
+
+.ht__card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--pos, 50% 0);
+  transform: translateY(var(--y, 0)) scale(var(--z, 1));
+  transform-origin: 50% 0;
+  z-index: -2;
+}
+
+.ht__card::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 0 0;
+  background: linear-gradient(180deg, rgba(4, 18, 26, 0), rgba(4, 18, 26, 0.88));
+  z-index: -1;
+}
+
+.ht__info {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+}
+
+.ht__info h3 {
+  font-size: clamp(16px, 1.4vw, 24px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;               /* desfaz "h3 { text-align:right }" global */
+}
+
+.ht__info p {
+  margin-top: 6px;
+  display: inline-block;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1b1400;
+  background: rgb(218, 165, 32);
+  border-radius: 999px;
+}
+
+/* enquadramento de cada foto (mesmos valores da página da equipe) */
+.ht-dem { --z: 1;    --y: -1%;    --pos: 43% 0; }
+.ht-jef { --z: 1.11; --y: -3.4%;  --pos: 73% 0; }
+.ht-and { --z: 1.07; --y: 0%;     --pos: 36% 0; }
+.ht-jj  { --z: 1.19; --y: -11.3%; --pos: 41% 0; }
+.ht-vm  { --z: 1.02; --y: -4.5%;  --pos: 52% 0; }
+
+/* ===== botão (único clicável) ===== */
+.ht__foot {
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+}
+
+.ht__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 17px 38px;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  color: #fff;
+  background: rgb(6, 188, 247);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.ht__btn:hover {
+  background: #06131a;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.ht__btn:focus-visible {
+  outline: 3px solid #06131a;
+  outline-offset: 3px;
+}
+
+/* ===== tablet: 3 em cima + 2 embaixo (centralizados) ===== */
+@media (max-width: 900px) {
+  .ht {
+    padding: 44px 5% 52px;
+  }
+
+  .ht__head {
+    margin-bottom: 28px;
+  }
+
+  .ht__lead {
+    font-size: 14px;
+  }
+
+  .ht__row {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    max-width: 760px;
+  }
+
+  .ht__card {
+    grid-column: span 2;
+    aspect-ratio: 3 / 4;
+  }
+
+  .ht__card:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+
+  .ht__card:nth-child(5) {
+    grid-column: 4 / span 2;
+  }
+
+  .ht__foot {
+    margin-top: 28px;
+  }
+}
+
+/* ===== celular: 2 por linha, o último centralizado ===== */
+@media (max-width: 560px) {
+  .ht__row {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  .ht__card,
+  .ht__card:nth-child(4) {
+    grid-column: span 2;
+  }
+
+  .ht__card:nth-child(5) {
+    grid-column: 2 / span 2;
+  }
+
+  .ht__info {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .ht__info h3 {
+    font-size: 15px;
+  }
+
+  .ht__info p {
+    font-size: 11px;
+    padding: 3px 10px;
+  }
+
+  .ht__btn {
+    width: 100%;
+    max-width: 320px;
+  }
+}
