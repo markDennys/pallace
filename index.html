@@ -327,51 +327,30 @@
   <div class="ht__head">
     <h2 class="ht__title">Conheça Nossa Equipe</h2>
     <p class="ht__lead">
-      Reunimos uma equipe dos mais talentosos especialistas do ramo, pronta
-      para proporcionar uma experiência incomparável, exatamente como você
-      merece.
+      Profissionais dedicados a cuidar do seu estilo, com técnica, atenção e
+      muito talento em cada detalhe.
     </p>
   </div>
 
   <div class="ht__row">
     <article class="ht__card ht-dem">
       <img src="m3.jpg" alt="Demison, barbeiro da Pallace" />
-      <div class="ht__info">
-        <h3>Demison</h3>
-        <p>Barbeiro</p>
-      </div>
     </article>
 
     <article class="ht__card ht-jef">
       <img src="m1.jpg" alt="Jefferson, barbeiro da Pallace" />
-      <div class="ht__info">
-        <h3>Jefferson</h3>
-        <p>Barbeiro</p>
-      </div>
     </article>
 
     <article class="ht__card ht-and">
       <img src="annd.jpg" alt="Anderson, barbeiro da Pallace" />
-      <div class="ht__info">
-        <h3>Anderson</h3>
-        <p>Barbeiro</p>
-      </div>
     </article>
 
     <article class="ht__card ht-jj">
       <img src="jj.jpeg" alt="Júnior José, barbeiro da Pallace" />
-      <div class="ht__info">
-        <h3>Júnior José</h3>
-        <p>Barbeiro</p>
-      </div>
     </article>
 
     <article class="ht__card ht-vm">
       <img src="victorm.jpeg" alt="Vittor Manoel, barbeiro da Pallace" />
-      <div class="ht__info">
-        <h3>Vittor Manoel</h3>
-        <p>Barbeiro</p>
-      </div>
     </article>
   </div>
 
@@ -380,6 +359,44 @@
     <a class="ht__btn" href="equipe-pallace.html">Conhecer a equipe</a>
   </div>
 </section>
+<script>
+(function () {
+  var sec = document.getElementById("equipe");
+  if (!sec) return;
+
+  sec.classList.add("ht--js");
+
+  // ordem de entrada de cada card (um depois do outro)
+  var cards = sec.querySelectorAll(".ht__card");
+  for (var i = 0; i < cards.length; i++) {
+    cards[i].style.setProperty("--i", i + 1);
+  }
+
+  function entrar() {
+    sec.classList.add("ht--in");
+    // libera o hover sem atraso depois que a entrada termina
+    setTimeout(function () {
+      sec.classList.add("ht--done");
+    }, 1800);
+  }
+
+  if ("IntersectionObserver" in window) {
+    var obs = new IntersectionObserver(
+      function (entries) {
+        if (entries[0].isIntersecting) {
+          entrar();
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+    obs.observe(sec);
+  } else {
+    entrar();
+  }
+})();
+</script>
+
     <section class="padrao">
       <div class="bepallace">
         <h1 class="betitlepallace pacifi">#PadrãoPallace</h1>

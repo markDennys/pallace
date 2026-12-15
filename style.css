@@ -4368,3 +4368,278 @@ max-width: 300px;
     max-width: 320px;
   }
 }
+
+.ht,
+.ht * {
+  box-sizing: border-box;
+  font-family: "Montserrat", sans-serif;
+}
+
+.ht {
+  width: 100%;
+  background: rgb(218, 165, 32);
+  padding: 64px 5% 72px;
+  overflow: hidden;
+}
+
+.ht__head {
+  max-width: 760px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
+.ht__title {
+  font-size: clamp(28px, 4vw, 46px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #fff;
+  text-align: center;
+}
+
+.ht__lead {
+  margin-top: 16px;
+  font-size: 17px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: #000;
+  text-align: center;
+}
+
+/* ===== todos os barbeiros juntos (desktop: 5 lado a lado) ===== */
+.ht__row {
+  max-width: 1500px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+}
+
+.ht__card {
+  position: relative;
+  aspect-ratio: 3 / 4.3;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #0a7fb0;
+  isolation: isolate;
+  cursor: default;               /* não é clicável */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+              box-shadow 0.45s ease;
+}
+
+.ht__card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--pos, 50% 0);
+  transform: translateY(var(--y, 0)) scale(var(--z, 1));
+  transform-origin: 50% 0;
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  z-index: -2;
+}
+
+/* faixa de brilho que atravessa a foto no hover */
+.ht__card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    100deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.38) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-18deg);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* moldura azul que aparece no hover */
+.ht__card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 0 rgb(6, 188, 247);
+  transition: box-shadow 0.35s ease;
+  z-index: 2;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .ht__card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 34px rgba(0, 0, 0, 0.32);
+  }
+
+  .ht__card:hover img {
+    transform: translateY(var(--y, 0)) scale(calc(var(--z, 1) * 1.07));
+  }
+
+  .ht__card:hover::before {
+    left: 130%;
+    transition: left 0.9s ease;
+  }
+
+  .ht__card:hover::after {
+    box-shadow: inset 0 0 0 5px rgb(6, 188, 247);
+  }
+}
+
+/* enquadramento de cada foto (mesmos valores da página da equipe) */
+.ht-dem { --z: 1;    --y: -1%;    --pos: 43% 0; }
+.ht-jef { --z: 1.11; --y: -3.4%;  --pos: 73% 0; }
+.ht-and { --z: 1.07; --y: 0%;     --pos: 36% 0; }
+.ht-jj  { --z: 1.19; --y: -11.3%; --pos: 41% 0; }
+.ht-vm  { --z: 1.02; --y: -4.5%;  --pos: 52% 0; }
+
+/* ===== entrada animada ao rolar a página =====
+   só esconde se o JavaScript estiver ativo (classe .ht--js) */
+.ht--js .ht__head,
+.ht--js .ht__card,
+.ht--js .ht__foot {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.ht--js .ht__head,
+.ht--js .ht__foot {
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.ht--js .ht__card {
+  transition: opacity 0.8s ease,
+              transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+              box-shadow 0.45s ease;
+  transition-delay: calc(var(--i, 0) * 120ms), calc(var(--i, 0) * 120ms), 0s;
+}
+
+.ht--js.ht--in .ht__head,
+.ht--js.ht--in .ht__card,
+.ht--js.ht--in .ht__foot {
+  opacity: 1;
+  transform: none;
+}
+
+.ht--js.ht--in .ht__foot {
+  transition-delay: 0.7s;
+}
+
+/* depois da entrada, o hover volta a responder sem atraso */
+.ht--js.ht--done .ht__card {
+  transition-delay: 0s;
+}
+
+/* ===== botão (único clicável) ===== */
+.ht__foot {
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+}
+
+.ht__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 17px 38px;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  color: #fff;
+  background: rgb(6, 188, 247);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.ht__btn:hover {
+  background: #06131a;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.ht__btn:focus-visible {
+  outline: 3px solid #06131a;
+  outline-offset: 3px;
+}
+
+/* ===== tablet: 3 em cima + 2 embaixo (centralizados) ===== */
+@media (max-width: 900px) {
+  .ht {
+    padding: 44px 5% 52px;
+  }
+
+  .ht__head {
+    margin-bottom: 28px;
+  }
+
+  .ht__lead {
+    font-size: 15px;
+  }
+
+  .ht__row {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    max-width: 760px;
+  }
+
+  .ht__card {
+    grid-column: span 2;
+    aspect-ratio: 3 / 4;
+  }
+
+  .ht__card:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+
+  .ht__card:nth-child(5) {
+    grid-column: 4 / span 2;
+  }
+
+  .ht__foot {
+    margin-top: 28px;
+  }
+}
+
+/* ===== celular: 2 por linha, o último centralizado ===== */
+@media (max-width: 560px) {
+  .ht__row {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  .ht__card,
+  .ht__card:nth-child(4) {
+    grid-column: span 2;
+  }
+
+  .ht__card:nth-child(5) {
+    grid-column: 2 / span 2;
+  }
+
+  .ht__btn {
+    width: 100%;
+    max-width: 320px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ht--js .ht__head,
+  .ht--js .ht__card,
+  .ht--js .ht__foot {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .ht__card,
+  .ht__card img {
+    transition: none;
+  }
+}
